@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Joon Gu Kim — Accounting and Finance student at The University of Hong Kong.">
+  <meta name="description" content="Portfolio of Joon Gu Kim, Accounting and Finance student at The University of Hong Kong.">
   <title>Joon Gu Kim | Portfolio</title>
 
   <style>
@@ -92,10 +92,17 @@
     .hero {
       background: var(--navy);
       color: var(--white);
-      padding: 100px 0 92px;
+      padding: 82px 0;
     }
 
     .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .hero-copy {
       max-width: 760px;
     }
 
@@ -123,6 +130,17 @@
       font-size: clamp(1.05rem, 2vw, 1.22rem);
     }
 
+    .profile-photo {
+      display: block;
+      width: 220px;
+      height: 275px;
+      object-fit: cover;
+      object-position: center;
+      border: 4px solid rgba(255, 255, 255, 0.88);
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -131,12 +149,13 @@
 
     .button {
       display: inline-block;
-      padding: 12px 18px;
+      padding: 11px 17px;
       border: 1px solid var(--white);
       border-radius: 4px;
       color: var(--white);
       font-size: 0.92rem;
       font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .button:hover {
@@ -264,15 +283,15 @@
     }
 
     .project-card p {
-      margin-bottom: 22px;
       max-width: 760px;
+      margin-bottom: 22px;
     }
 
     .project-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .tag {
@@ -282,6 +301,22 @@
       color: var(--navy-light);
       font-size: 0.78rem;
       font-weight: 700;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-links .button {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .project-links .button:hover {
+      background: var(--navy);
+      color: var(--white);
     }
 
     footer {
@@ -311,7 +346,17 @@
       }
 
       .hero {
-        padding: 76px 0 68px;
+        padding: 68px 0;
+      }
+
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr) 170px;
+        gap: 30px;
+      }
+
+      .profile-photo {
+        width: 170px;
+        height: 212px;
       }
 
       section {
@@ -353,11 +398,23 @@
         font-size: 0.96rem;
       }
 
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .profile-photo {
+        grid-row: 1;
+        width: 150px;
+        height: 188px;
+      }
+
       section {
         scroll-margin-top: 108px;
       }
 
-      .hero-actions {
+      .hero-actions,
+      .project-links {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -385,8 +442,8 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="container">
-      <div class="hero-content">
+    <div class="container hero-content">
+      <div class="hero-copy">
         <p class="eyebrow">Accounting &amp; Finance</p>
         <h1>Joon Gu Kim</h1>
         <p class="hero-description">
@@ -395,11 +452,18 @@
         </p>
         <div class="hero-actions">
           <a class="button" href="#projects">View Projects</a>
-          <a class="button" href="https://github.com/joongukim02" target="_blank" rel="noopener noreferrer">
-            GitHub Profile
-          </a>
+          <a class="button" href="https://github.com/joongukim02"
+             target="_blank" rel="noopener noreferrer">GitHub Profile</a>
         </div>
       </div>
+
+      <img
+        class="profile-photo"
+        src="./증명사진%204_5.jpg"
+        alt="Profile photo of Joon Gu Kim"
+        width="220"
+        height="275"
+      >
     </div>
   </header>
 
@@ -414,13 +478,13 @@
           <div class="about-text">
             <p>
               I am Joon Gu Kim, an Accounting and Finance student at The University
-              of Hong Kong with a strong interest in applying quantitative methods
-              to financial analysis and decision-making.
+              of Hong Kong with an interest in applying quantitative methods to
+              financial analysis and decision-making.
             </p>
             <p>
               My interests span corporate finance, investment banking, financial
-              research, and data analytics. I enjoy turning complex financial and
-              market data into clear, evidence-based insights.
+              research, and data analytics. I am interested in using financial
+              data to develop clear, evidence-based insights.
             </p>
           </div>
 
@@ -444,9 +508,8 @@
         </div>
 
         <article class="education-card">
-          <h3>Bachelor's Degree</h3>
+          <h3>Accounting and Finance</h3>
           <p class="institution">The University of Hong Kong</p>
-          <p class="detail">Major in Accounting and Finance</p>
         </article>
       </div>
     </section>
@@ -459,26 +522,26 @@
 
         <div class="skills-grid">
           <article class="skill-card">
-            <h3>Financial Analysis</h3>
+            <h3>Financial Data</h3>
             <p>
-              Corporate finance, financial research, valuation concepts, and
-              index and market analysis.
+              CRSP and Compustat data, used in the S&amp;P 500 membership prediction
+              project.
             </p>
           </article>
 
           <article class="skill-card">
-            <h3>Data Analytics</h3>
+            <h3>Statistical Modeling</h3>
             <p>
-              Working with financial datasets, statistical analysis, data
-              preparation, and predictive modeling.
+              Logistic regression models applied to predicting S&amp;P 500 index
+              additions and deletions.
             </p>
           </article>
 
           <article class="skill-card">
-            <h3>Programming &amp; Tools</h3>
+            <h3>Programming</h3>
             <p>
-              R for statistical modeling, machine learning, and financial
-              data analysis.
+              R, used for the project's data analysis and logistic regression
+              modeling.
             </p>
           </article>
         </div>
@@ -494,13 +557,11 @@
         <article class="project-card">
           <h3>Predicting S&amp;P 500 Index Membership Changes Using Machine Learning</h3>
           <p>
-            This project uses CRSP and Compustat data with logistic regression
-            models in R to predict S&amp;P 500 additions and deletions. It combines
-            financial data, feature engineering, and machine learning techniques
-            to examine potential changes in index membership.
+            This project uses CRSP and Compustat data and logistic regression
+            models in R to predict S&amp;P 500 additions and deletions.
           </p>
 
-          <div class="project-meta" aria-label="Project technologies">
+          <div class="project-meta" aria-label="Project topics and tools">
             <span class="tag">R</span>
             <span class="tag">Logistic Regression</span>
             <span class="tag">Machine Learning</span>
@@ -508,11 +569,23 @@
             <span class="tag">Compustat</span>
           </div>
 
-          <a class="button" href="https://github.com/joongukim02/sp500-membership-prediction"
-             target="_blank" rel="noopener noreferrer"
-             style="border-color: var(--navy); color: var(--navy);">
-            View on GitHub
-          </a>
+          <div class="project-links" aria-label="Project links">
+            <a class="button"
+               href="https://joongukim02.github.io/sp500-membership-prediction/"
+               target="_blank" rel="noopener noreferrer">Live Report</a>
+
+            <a class="button"
+               href="https://github.com/joongukim02/sp500-membership-prediction"
+               target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+
+            <a class="button"
+               href="https://github.com/joongukim02/sp500-membership-prediction/blob/main/ACCT3112_Final_Project.pdf"
+               target="_blank" rel="noopener noreferrer">Report PDF</a>
+
+            <a class="button"
+               href="https://github.com/joongukim02/sp500-membership-prediction/blob/main/ACCT3112_Final_Project.Rmd"
+               target="_blank" rel="noopener noreferrer">R Markdown</a>
+          </div>
         </article>
       </div>
     </section>
@@ -522,9 +595,8 @@
     <div class="container">
       <p>
         &copy; 2026 Joon Gu Kim |
-        <a href="https://github.com/joongukim02" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+        <a href="https://github.com/joongukim02"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </div>
   </footer>
